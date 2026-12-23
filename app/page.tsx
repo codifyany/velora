@@ -1,5 +1,5 @@
 import Image from "next/image";
-import CoffeeScroll from "@/components/CoffeeScroll";
+import RestaurantScroll from "@/components/RestaurantScroll";
 import Pricing from "@/components/Pricing";
 import { CONTACT_URL } from "@/lib/content";
 
@@ -22,7 +22,7 @@ export default function Home() {
       >
         Get Started
       </a>
-      <CoffeeScroll />
+      <RestaurantScroll />
       <Pricing />
       <footer className="bg-ink px-6 py-8 text-center text-xs text-ivory/50">
         <Image

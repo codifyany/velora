@@ -42,3 +42,6 @@ next-env.d.ts
 
 # local archives
 _archive/
+
+# restaurant scroll source clips
+_restaurant_src/
