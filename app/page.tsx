@@ -10,7 +10,7 @@ export default function Home() {
     <main>
       <header className="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-ink">
         <div className="mx-auto grid h-24 max-w-7xl grid-cols-[1fr_auto_1fr] items-center px-4 md:px-[6%]">
-          <MobileMenu />
+          <MobileMenu ctaHref={CONTACT_URL} />
           <nav aria-label="Main" className="hidden items-center gap-8 text-[15px] font-medium text-ivory/90 md:flex">
             <a href="#top" className="transition hover:text-white">Features</a>
             <a href="#how-it-works" className="transition hover:text-white">How it works</a>
@@ -26,7 +26,7 @@ export default function Home() {
               className="h-24 w-auto shrink-0 mix-blend-screen invert brightness-125"
             />
           </a>
-          <div className="col-start-3 flex justify-end">
+          <div className="col-start-3 hidden justify-end md:flex">
             <a
               href={CONTACT_URL}
               className="whitespace-nowrap rounded-full bg-brand px-4 py-2 text-sm font-semibold md:px-6 md:py-2.5 md:text-[15px] text-white transition hover:bg-brand-dark"

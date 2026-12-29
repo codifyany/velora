@@ -8,7 +8,7 @@ const links = [
   { href: "#pricing", label: "Pricing" },
 ];
 
-export default function MobileMenu() {
+export default function MobileMenu({ ctaHref }: { ctaHref: string }) {
   const [open, setOpen] = useState(false);
   return (
     <div className="md:hidden">
@@ -40,6 +40,13 @@ export default function MobileMenu() {
               {l.label}
             </a>
           ))}
+          <a
+            href={ctaHref}
+            onClick={() => setOpen(false)}
+            className="mt-4 block rounded-full bg-brand py-3 text-center text-base font-semibold text-white transition hover:bg-brand-dark"
+          >
+            Get Started
+          </a>
         </nav>
       )}
     </div>
