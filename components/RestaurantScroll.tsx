@@ -36,7 +36,7 @@ function ChapterText({ i }: { i: number }) {
   const c = chapters[i];
   return (
     <div className="peel relative max-w-xl">
-      <div className="card relative flex flex-col justify-start rounded-3xl md:min-h-[600px] border border-white/50 bg-white/25 p-5 shadow-[0_20px_60px_rgba(42,27,19,0.22)] backdrop-blur-2xl md:p-10">
+      <div className="card relative flex flex-col justify-start rounded-3xl md:min-h-[600px] border border-white/50 bg-white/25 p-5 shadow-[0_20px_60px_rgba(42,27,19,0.22)] backdrop-blur-2xl max-md:p-4 md:p-10">
         <div className="mb-4 flex items-center gap-4 md:mb-6">
           <span className="font-display text-3xl font-semibold leading-none text-brand md:text-5xl">{String(i + 1).padStart(2, "0")}</span>
           <span aria-hidden className="h-px w-10 bg-brand md:w-16" />
@@ -50,7 +50,7 @@ function ChapterText({ i }: { i: number }) {
             </span>
           ))}
         </h2>
-        <p className="mt-4 max-w-md text-base font-medium leading-relaxed text-[color:var(--hero-fg)] md:mt-5 md:text-lg">{c.body}</p>
+        <p className="mt-3 max-w-md text-[15px] font-medium leading-snug md:text-lg md:leading-relaxed text-[color:var(--hero-fg)] md:mt-5">{c.body}</p>
         <ul className="mt-5 hidden space-y-2 md:block">
           {c.points.map((pt) => (
             <li key={pt} className="flex items-start gap-3 text-[15px] font-medium text-[color:var(--hero-fg)]">
@@ -59,7 +59,7 @@ function ChapterText({ i }: { i: number }) {
             </li>
           ))}
         </ul>
-        <a href={c.cta.href} className={`${pill} mt-6 self-start md:mt-8`}>
+        <a href={c.cta.href} className={`${pill} mt-4 self-start md:mt-8`}>
           {c.cta.label}
         </a>
         <div aria-hidden className="shade pointer-events-none absolute inset-0 hidden rounded-3xl" />
@@ -324,18 +324,18 @@ function RestaurantScrub() {
     <section
       ref={section}
       id="top"
-      className="relative h-[800vh] bg-stage pt-24"
+      className="relative h-[600vh] bg-stage pt-24"
       style={{ ["--hero-fg" as string]: "#2a1b13", ["--hero-bg" as string]: "#b79a7e", ["--hero-hl" as string]: "#da291c" }}
     >
-      <div className="sticky top-24 h-[calc(100vh-6rem)] overflow-hidden">
+      <div className="sticky top-24 h-[calc(100vh-6rem)] [height:calc(100dvh-6rem)] overflow-hidden md:[height:calc(100vh-6rem)]">
         <canvas
           ref={canvas}
           role="img"
           aria-label="A customer orders a burger in the Velora app, it is assembled, boxed and handed over as you scroll"
-          className="absolute inset-x-0 top-0 h-[50%] w-full md:h-full"
+          className="absolute inset-x-0 top-0 h-[42%] w-full md:h-full"
         />
 
-        <div className="absolute inset-x-0 bottom-0 z-10 h-[50%] px-6 pt-2 md:inset-y-0 md:left-[50%] md:right-0 md:h-auto md:px-0 md:pr-[6%] md:pt-0">
+        <div className="absolute inset-x-0 bottom-0 z-10 h-[58%] px-5 pb-3 pt-2 md:inset-y-0 md:left-[50%] md:right-0 md:h-auto md:px-0 md:pb-0 md:pr-[6%] md:pt-0">
           <div className="relative h-full w-full max-w-2xl md:flex md:items-center">
             <div className="relative h-full w-full md:h-[560px]">
               {chapters.map((c, i) => (
@@ -353,16 +353,31 @@ function RestaurantScrub() {
         </div>
 
 
-        <nav aria-label="Chapters" className="absolute right-4 top-1/2 z-20 flex -translate-y-1/2 flex-col gap-3 md:right-8">
-          {chapters.map((c, i) => (
-            <button
-              key={c.title}
-              onClick={() => goTo(i)}
-              aria-label={`Go to: ${c.eyebrow}`}
-              aria-current={i === active}
-              className={`h-2.5 w-2.5 rounded-full border border-[color:var(--hero-fg)] transition ${i === active ? "bg-[color:var(--hero-fg)]" : "bg-transparent"}`}
+        <nav
+          aria-label="Chapters"
+          className="absolute inset-x-5 bottom-[calc(58%+10px)] z-20 flex items-center gap-3 md:inset-x-auto md:bottom-auto md:right-6 md:top-1/2 md:-translate-y-1/2 md:flex-col md:gap-3 md:rounded-full md:border md:border-white/40 md:bg-white/25 md:px-2.5 md:py-4 md:backdrop-blur-md"
+        >
+          <span className="font-display text-sm font-semibold tabular-nums text-[color:var(--hero-fg)]">
+            <span className="text-brand">{String(active + 1).padStart(2, "0")}</span>
+            <span className="opacity-50"> / {String(chapters.length).padStart(2, "0")}</span>
+          </span>
+          <div className="relative h-[3px] flex-1 rounded-full bg-[color:var(--hero-fg)]/20 md:h-24 md:w-[3px] md:flex-none">
+            <div
+              className="absolute left-0 top-0 h-full w-[var(--p)] rounded-full bg-brand transition-all duration-500 md:h-[var(--p)] md:w-full"
+              style={{ ["--p" as string]: `${((active + 1) / chapters.length) * 100}%` }}
             />
-          ))}
+            <div className="absolute -inset-y-3 inset-x-0 flex md:-inset-x-3 md:inset-y-0 md:flex-col">
+              {chapters.map((c, i) => (
+                <button
+                  key={c.title}
+                  onClick={() => goTo(i)}
+                  aria-label={`Go to: ${c.eyebrow}`}
+                  aria-current={i === active}
+                  className="flex-1"
+                />
+              ))}
+            </div>
+          </div>
         </nav>
         <p className="absolute bottom-5 right-6 hidden text-[11px] uppercase tracking-[0.3em] text-[color:var(--hero-fg)] opacity-60 md:block">Scroll</p>
       </div>

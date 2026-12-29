@@ -87,10 +87,10 @@ export const features = [
 // Restaurant scroll hero: 362 frames at 12 fps in /public/scroll/restaurant (f_0001.webp ... f_0362.webp)
 export const RESTAURANT_FRAME_COUNT = 362;
 // Scroll progress at which the last frame is reached; the rest of the section holds the final frame.
-export const RESTAURANT_FRAMES_DONE_AT = 0.82;
+export const RESTAURANT_FRAMES_DONE_AT = 0.93;
 // Scroll progress (0..1) at which each chapter appears:
 // 0 phone order, 0.15 burger built, 0.42 boxed, 0.6 ready and handed over.
-export const RESTAURANT_THRESHOLDS = [0, 0.15, 0.42, 0.6];
+export const RESTAURANT_THRESHOLDS = [0, 0.17, 0.48, 0.68];
 
 export const restaurantChapters = [
   {

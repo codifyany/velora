@@ -9,7 +9,7 @@ export default function Home() {
   return (
     <main>
       <header className="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-ink">
-        <div className="mx-auto grid h-24 max-w-7xl grid-cols-[1fr_auto_1fr] items-center px-6 md:px-[6%]">
+        <div className="mx-auto grid h-24 max-w-7xl grid-cols-[1fr_auto_1fr] items-center px-4 md:px-[6%]">
           <MobileMenu />
           <nav aria-label="Main" className="hidden items-center gap-8 text-[15px] font-medium text-ivory/90 md:flex">
             <a href="#top" className="transition hover:text-white">Features</a>
@@ -29,7 +29,7 @@ export default function Home() {
           <div className="col-start-3 flex justify-end">
             <a
               href={CONTACT_URL}
-              className="rounded-full bg-brand px-6 py-2.5 text-[15px] font-semibold text-white transition hover:bg-brand-dark"
+              className="whitespace-nowrap rounded-full bg-brand px-4 py-2 text-sm font-semibold md:px-6 md:py-2.5 md:text-[15px] text-white transition hover:bg-brand-dark"
             >
               Get Started
             </a>
