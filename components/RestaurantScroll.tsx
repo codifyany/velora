@@ -104,6 +104,27 @@ function RestaurantScrub() {
   const [active, setActive] = useState(0);
   const stRef = useRef<ScrollTrigger | null>(null);
 
+  // Mobile: the card area is exactly as tall as the tallest card; the video fills the rest.
+  useEffect(() => {
+    const el = section.current!;
+    const mq = window.matchMedia("(min-width: 768px)");
+    const fit = () => {
+      if (mq.matches) {
+        el.style.removeProperty("--card-h");
+        return;
+      }
+      const cards = Array.from(el.querySelectorAll<HTMLElement>(".card"));
+      const tallest = Math.max(0, ...cards.map((c) => c.offsetHeight));
+      const sticky = el.firstElementChild as HTMLElement | null;
+      const max = sticky ? sticky.clientHeight * 0.7 : tallest;
+      if (tallest) el.style.setProperty("--card-h", `${Math.min(tallest + 20, max)}px`);
+    };
+    fit();
+    window.addEventListener("resize", fit);
+    document.fonts?.ready.then(fit);
+    return () => window.removeEventListener("resize", fit);
+  }, []);
+
   useEffect(() => {
     const el = section.current!;
     const cv = canvas.current!;
@@ -332,10 +353,10 @@ function RestaurantScrub() {
           ref={canvas}
           role="img"
           aria-label="A customer orders a burger in the Velora app, it is assembled, boxed and handed over as you scroll"
-          className="absolute inset-x-0 top-0 h-[42%] w-full md:h-full"
+          className="absolute inset-x-0 top-0 h-[calc(100%-var(--card-h,58%))] w-full md:h-full"
         />
 
-        <div className="absolute inset-x-0 bottom-0 z-10 h-[58%] px-5 pb-3 pt-2 md:inset-y-0 md:left-[50%] md:right-0 md:h-auto md:px-0 md:pb-0 md:pr-[6%] md:pt-0">
+        <div className="absolute inset-x-0 bottom-0 z-10 h-[var(--card-h,58%)] px-5 pb-3 pt-2 md:inset-y-0 md:left-[50%] md:right-0 md:h-auto md:px-0 md:pb-0 md:pr-[6%] md:pt-0">
           <div className="relative h-full w-full max-w-2xl md:flex md:items-center">
             <div className="relative h-full w-full md:h-[560px]">
               {chapters.map((c, i) => (
@@ -355,7 +376,7 @@ function RestaurantScrub() {
 
         <nav
           aria-label="Chapters"
-          className="absolute inset-x-5 bottom-[calc(58%+10px)] z-20 flex items-center gap-3 md:inset-x-auto md:bottom-auto md:right-6 md:top-1/2 md:-translate-y-1/2 md:flex-col md:gap-3 md:rounded-full md:border md:border-white/40 md:bg-white/25 md:px-2.5 md:py-4 md:backdrop-blur-md"
+          className="absolute inset-x-5 bottom-[calc(var(--card-h,58%)+10px)] z-20 flex items-center gap-3 md:inset-x-auto md:bottom-auto md:right-6 md:top-1/2 md:-translate-y-1/2 md:flex-col md:gap-3 md:rounded-full md:border md:border-white/40 md:bg-white/25 md:px-2.5 md:py-4 md:backdrop-blur-md"
         >
           <span className="font-display text-sm font-semibold tabular-nums text-[color:var(--hero-fg)]">
             <span className="text-brand">{String(active + 1).padStart(2, "0")}</span>
