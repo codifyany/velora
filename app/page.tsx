@@ -1,3 +1,4 @@
+import MobileMenu from "@/components/MobileMenu";
 import Image from "next/image";
 import RestaurantScroll from "@/components/RestaurantScroll";
 import HowItWorks from "@/components/HowItWorks";
@@ -9,6 +10,7 @@ export default function Home() {
     <main>
       <header className="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-ink">
         <div className="mx-auto grid h-24 max-w-7xl grid-cols-[1fr_auto_1fr] items-center px-6 md:px-[6%]">
+          <MobileMenu />
           <nav aria-label="Main" className="hidden items-center gap-8 text-[15px] font-medium text-ivory/90 md:flex">
             <a href="#top" className="transition hover:text-white">Features</a>
             <a href="#how-it-works" className="transition hover:text-white">How it works</a>
