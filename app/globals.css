@@ -7,7 +7,9 @@
   --gold-light: #e0c15a; /* readable gold for dark backgrounds */
   --ivory: #f4f0e8;
   --espresso: #2a1b13;
-  --stage: #c8aa86; /* matches the video backdrop */
+  --stage: #b79a7e; /* matches the video backdrop */
+  --brand: #da291c; /* classic quick-service red, used as the accent */
+  --brand-dark: #b71f14;
 }
 
 @theme inline {
@@ -18,8 +20,10 @@
   --color-ivory: var(--ivory);
   --color-espresso: var(--espresso);
   --color-stage: var(--stage);
+  --color-brand: var(--brand);
+  --color-brand-dark: var(--brand-dark);
   --font-sans: var(--font-geist-sans);
-  --font-display: var(--font-cormorant);
+  --font-display: var(--font-fraunces);
 }
 
 html {

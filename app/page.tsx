@@ -1,28 +1,41 @@
 import Image from "next/image";
 import RestaurantScroll from "@/components/RestaurantScroll";
+import HowItWorks from "@/components/HowItWorks";
 import Pricing from "@/components/Pricing";
 import { CONTACT_URL } from "@/lib/content";
 
 export default function Home() {
   return (
     <main>
-      <a href="#top" aria-label="Velora home" className="fixed left-6 top-5 z-50 md:left-[8%]">
-        <Image
-          src="/velora-logo-main.png"
-          alt="Velora, restaurant management platform"
-          width={1536}
-          height={1024}
-          priority
-          className="h-24 w-auto mix-blend-screen md:h-28"
-        />
-      </a>
-      <a
-        href={CONTACT_URL}
-        className="fixed right-6 top-6 z-50 rounded-full bg-espresso px-5 py-2 text-sm font-semibold text-ivory ring-1 ring-white/20 transition hover:bg-gold md:right-[8%]"
-      >
-        Get Started
-      </a>
+      <header className="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-ink">
+        <div className="mx-auto grid h-24 max-w-7xl grid-cols-[1fr_auto_1fr] items-center px-6 md:px-[6%]">
+          <nav aria-label="Main" className="hidden items-center gap-8 text-[15px] font-medium text-ivory/90 md:flex">
+            <a href="#top" className="transition hover:text-white">Features</a>
+            <a href="#how-it-works" className="transition hover:text-white">How it works</a>
+            <a href="#pricing" className="transition hover:text-white">Pricing</a>
+          </nav>
+          <a href="#top" aria-label="Velora home" className="col-start-2 flex h-24 items-center justify-center overflow-hidden">
+            <Image
+              src="/velora-logo-main.png"
+              alt="Velora, restaurant management platform"
+              width={1536}
+              height={1024}
+              priority
+              className="h-24 w-auto shrink-0 mix-blend-screen invert brightness-125"
+            />
+          </a>
+          <div className="col-start-3 flex justify-end">
+            <a
+              href={CONTACT_URL}
+              className="rounded-full bg-brand px-6 py-2.5 text-[15px] font-semibold text-white transition hover:bg-brand-dark"
+            >
+              Get Started
+            </a>
+          </div>
+        </div>
+      </header>
       <RestaurantScroll />
+      <HowItWorks />
       <Pricing />
       <footer className="bg-ink px-6 py-8 text-center text-xs text-ivory/50">
         <Image

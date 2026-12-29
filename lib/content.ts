@@ -96,25 +96,42 @@ export const restaurantChapters = [
   {
     eyebrow: "Velora by CodifyAny",
     title: "Your restaurant, online in days.",
-    body: "A fully managed online platform: ordering, bookings and admin, all handled by CodifyAny.",
-    cta: { label: "Explore Velora", href: "#pricing" },
+    highlight: "online in days",
+    points: ["Live within days of onboarding", "Fully managed by CodifyAny", "No technical knowledge needed"],
+    body: "Take orders and bookings online. Velora is fully managed by CodifyAny, so you can focus on the food.",
+    cta: { label: "Get your restaurant online", href: CONTACT_URL },
   },
   {
-    eyebrow: "Online ordering",
-    title: "A better way to experience your restaurant.",
-    body: "Your branded menu, cart and Stripe checkout, on any phone or laptop.",
+    eyebrow: "Stop missing orders",
+    title: "Let customers order from their phone.",
+    highlight: "order from their phone",
+    points: ["Your own branded menu and cart", "Customers pay by Stripe", "Built mobile-first, white-labelled to your colours"],
+    body: "Your own branded menu, cart and Stripe checkout. No agency retainers and no surprise tech bills.",
     cta: { label: "See pricing", href: "#pricing" },
   },
   {
     eyebrow: "Admin dashboard",
     title: "You cook. Velora takes care of the rest.",
+    highlight: "Velora takes care of the rest",
+    points: ["Real-time order alerts on your tablet", "One-tap status updates: New, Preparing, Ready, Done", "Approve or decline bookings, refund in one click"],
     body: "Orders move New, Preparing, Ready, Done. Real-time alerts on a pre-configured Android tablet.",
     cta: { label: "See pricing", href: "#pricing" },
   },
   {
     eyebrow: "Ready for pickup",
     title: "Ready. And your customer knows.",
+    highlight: "your customer knows",
+    points: ["Automated order and booking emails", "Refund receipts sent for you", "Pre-configured Android tablet included"],
     body: "Automated customer and staff emails keep everyone in the loop, with table bookings and Stripe refunds handled in the same dashboard.",
     cta: { label: "Get your restaurant online", href: CONTACT_URL },
   },
 ];
+
+// How it works (the plan, 3 to 4 steps) and proof. Source: codifyany.com/services/restaurant
+export const steps = [
+  { n: "01", title: "Onboard and configure", body: "Share your menu, logo, colours and booking preferences. We set up branding, Stripe, email and your dashboard." },
+  { n: "02", title: "Go live in days", body: "We deploy and test your site, then it goes live." },
+  { n: "03", title: "Customers order, you cook", body: "Orders arrive, emails send and your dashboard updates in real time." },
+  { n: "04", title: "We handle the tech", body: "Hosting, maintenance, updates and support are all covered." },
+];
+export const CLIENT = { name: "Lamissi", href: "https://www.lamissi.co.nz/" };

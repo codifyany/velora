@@ -44,7 +44,7 @@ export default function Pricing() {
         <div className="mt-12 flex flex-wrap items-center gap-4">
           <a
             href={CONTACT_URL}
-            className="rounded-full bg-gold-light px-7 py-3 text-sm font-semibold text-ink transition hover:bg-ivory"
+            className="rounded-full bg-brand px-7 py-3 text-sm font-semibold text-white transition hover:bg-brand-dark"
           >
             Get your restaurant online
           </a>
