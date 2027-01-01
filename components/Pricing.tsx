@@ -4,8 +4,6 @@ import { pricing, features, CONTACT_URL, FAQ_URL } from "@/lib/content";
 export default function Pricing() {
   return (
     <section id="pricing" className="relative overflow-hidden bg-ink px-6 py-28 text-ivory md:px-[8%]">
-      <div aria-hidden className="pointer-events-none absolute -left-20 top-40 h-96 w-96 rounded-full bg-accent/20 blur-3xl" />
-      <div aria-hidden className="pointer-events-none absolute -right-24 bottom-24 h-96 w-96 rounded-full bg-accent/15 blur-3xl" />
       <div className="relative mx-auto max-w-6xl">
         <p className="mb-3 text-xs font-semibold uppercase tracking-[0.25em] text-accent">Pricing</p>
         <h2 className="max-w-3xl font-display text-4xl leading-tight sm:text-6xl">
