@@ -1,3 +1,4 @@
+import ScrollProgress from "@/components/ScrollProgress";
 import MobileMenu from "@/components/MobileMenu";
 import Image from "next/image";
 import RestaurantScroll from "@/components/RestaurantScroll";
@@ -29,12 +30,13 @@ export default function Home() {
           <div className="col-start-3 hidden justify-end md:flex">
             <a
               href={CONTACT_URL}
-              className="whitespace-nowrap rounded-full bg-brand px-4 py-2 text-sm font-semibold md:px-6 md:py-2.5 md:text-[15px] text-white transition hover:bg-brand-dark"
+              className="whitespace-nowrap rounded-full bg-accent px-4 py-2 text-sm font-semibold text-[#3a2218] transition hover:bg-white md:px-6 md:py-2.5 md:text-[15px]"
             >
               Get Started
             </a>
           </div>
         </div>
+        <ScrollProgress />
       </header>
       <RestaurantScroll />
       <HowItWorks />

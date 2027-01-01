@@ -4,7 +4,7 @@ import { steps, CLIENT, CONTACT_URL } from "@/lib/content";
 export default function HowItWorks() {
   return (
     <section id="how-it-works" className="relative overflow-hidden bg-[#e6d8c2] px-6 py-24 text-espresso md:px-[8%]">
-      <div aria-hidden className="pointer-events-none absolute -left-24 top-24 h-80 w-80 rounded-full bg-brand/25 blur-3xl" />
+      <div aria-hidden className="pointer-events-none absolute -left-24 top-24 h-80 w-80 rounded-full bg-accent/40 blur-3xl" />
       <div aria-hidden className="pointer-events-none absolute -right-20 bottom-10 h-96 w-96 rounded-full bg-[#b79a7e]/60 blur-3xl" />
       <div className="relative mx-auto max-w-6xl">
         <p className="mb-3 text-xs font-semibold uppercase tracking-[0.25em] text-espresso/60">How it works</p>
@@ -31,7 +31,7 @@ export default function HowItWorks() {
         </p>
         <a
           href={CONTACT_URL}
-          className="mt-6 inline-block rounded-full bg-brand px-7 py-3 text-sm font-semibold text-white transition hover:bg-brand-dark"
+          className="mt-6 inline-block rounded-full bg-espresso px-7 py-3 text-sm font-semibold text-ivory transition hover:bg-brand hover:text-white"
         >
           Get your restaurant online
         </a>

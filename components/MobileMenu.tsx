@@ -43,7 +43,7 @@ export default function MobileMenu({ ctaHref }: { ctaHref: string }) {
           <a
             href={ctaHref}
             onClick={() => setOpen(false)}
-            className="mt-4 block rounded-full bg-brand py-3 text-center text-base font-semibold text-white transition hover:bg-brand-dark"
+            className="mt-4 block rounded-full bg-accent py-3 text-center text-base font-semibold text-ink transition hover:bg-white"
           >
             Get Started
           </a>

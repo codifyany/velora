@@ -5,11 +5,12 @@
   --gold: #856a00;
   --gold-dark: #6d5600;
   --gold-light: #e0c15a; /* readable gold for dark backgrounds */
+  --accent: #ecdcc3; /* warm cream, the accent on dark surfaces */
   --ivory: #f4f0e8;
   --espresso: #2a1b13;
   --stage: #b79a7e; /* matches the video backdrop */
-  --brand: #da291c; /* classic quick-service red, used as the accent */
-  --brand-dark: #b71f14;
+  --brand: #3a2218; /* dark brown, readable on the tan stage */
+  --brand-dark: #5a3828;
 }
 
 @theme inline {
@@ -17,6 +18,7 @@
   --color-gold: var(--gold);
   --color-gold-dark: var(--gold-dark);
   --color-gold-light: var(--gold-light);
+  --color-accent: var(--accent);
   --color-ivory: var(--ivory);
   --color-espresso: var(--espresso);
   --color-stage: var(--stage);
@@ -45,6 +47,6 @@ html.lenis body {
 }
 
 :focus-visible {
-  outline: 2px solid var(--gold-light);
+  outline: 2px solid var(--accent);
   outline-offset: 3px;
 }
